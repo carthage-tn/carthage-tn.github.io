@@ -801,6 +801,14 @@ nav.cats{margin:0 1.5vw!important;padding:5px 6px!important;border-radius:2px!im
 .gs-me b{display:block;font-size:18px;color:#fff}.gs-me small{color:#9aa4bf;font-size:13.5px;overflow-wrap:anywhere}
 .gs-out{width:100%;background:#e3101b;color:#fff;border:0;border-radius:14px;padding:14px;font:700 16px var(--f-body);cursor:pointer}
 .gs-copy{text-align:center;color:#5d6785;font-size:13px;margin-top:34px}
+html,body,*{-webkit-tap-highlight-color:transparent!important;-webkit-touch-callout:none}
+button,a,[role=button],.icon-btn,.ptile,.card,.vcard,.scat,.sec-more{-webkit-tap-highlight-color:transparent!important;outline:none}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-shadow:none}
+.icon-btn:active,#loginBtn:active,#cartBtn:active{transform:scale(.92);transition:transform .08s}
+@media (max-width:370px){.vprice:has(.was),#listGrid .card .vprice:has(.was){height:auto!important;white-space:normal!important;flex-wrap:wrap}.vprice .was{white-space:nowrap;display:inline-block}}
+@media (min-width:760px){#hero{max-width:1100px;margin:16px auto 8px!important;border-radius:18px;aspect-ratio:616/353!important;max-height:none!important}
+#hero .hs[data-ar="1"]{background:radial-gradient(circle at 50% 40%,#2a1f55,#0b1120 70%)}
+#hero .hs[data-ar="1"] img{object-fit:contain}}
 </style>
 
 <header>
@@ -1008,7 +1016,7 @@ const AVC=["#ea6c0c","#8b3fe0","#2563eb","#0f9d58","#d6336c","#0891b2"];
 const avColor=n=>AVC[[...String(n||"?")].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
 const avHTML=(n,cls="")=>`<span class="rv-av ${cls}" style="background:${avColor(n)}">${esc((String(n||"?").trim()[0]||"?").toUpperCase())}</span>`;
 function myReview(pid){return AUTH_USER?LIVE_RV.find(r=>r.uid===AUTH_USER.uid&&r.id===pid):null}
-function rerenderLive(){const y=scrollY;if(!$("#productView").hidden&&cur.id)renderProduct();else if(!$("#listView").hidden)renderList();else if(!$("#homeView").hidden)renderHome();scrollTo(0,y)}
+function rerenderLive(){const y=scrollY;if(!$("#productView").hidden&&cur.id){const ta=$("#rvTxt"),keep=ta?ta.value:null,foc=ta&&document.activeElement===ta;renderProduct();const nt=$("#rvTxt");if(nt&&keep!==null){nt.value=keep;if(foc){nt.focus({preventScroll:true});nt.setSelectionRange(keep.length,keep.length)}}}else if(!$("#listView").hidden)renderList();else if(!$("#homeView").hidden){renderHome();try{railSize();railReset()}catch(e){}}scrollTo(0,y)}
 function paintLogin(){const b=$("#loginBtn");if(!b)return;b.classList.toggle("in",!!AUTH_USER);b.innerHTML=AUTH_USER?avHTML(AUTH_USER.name,"hd"):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="login-txt">Se connecter</span>';if(!$("#gSheet").hidden)drawGSheet()}
 window.fbState=u=>{AUTH_USER=u;paintLogin();rerenderLive()};
 window.fbReviews=list=>{LIVE_RV=list;REVIEWS.length=0;REVIEWS.push(...STATIC_RV,...list);rerenderLive()};
@@ -1067,7 +1075,7 @@ function renderHome(){
   }).join("");
 }
 const VIEWS=["homeView","listView","productView","checkoutView"];
-function show(v){VIEWS.forEach(x=>$("#"+x).hidden=x!==v);window.scrollTo({top:0})}
+function show(v){VIEWS.forEach(x=>$("#"+x).hidden=x!==v);window.scrollTo({top:0});if(v==="homeView"&&typeof railSize==="function"){try{railSize();if(railAnim)railPlay(0)}catch(e){}}}
 const LST={title:"",items:[],crumb:null,sort:"p",view:"grid",f:null};
 const fEmpty=()=>({min:null,max:null,brands:[],durs:[],sys:[]});
 const gkey=(p,d)=>{if(p.topup)return "mob";const n=(p.sysd&&d!=null&&p.sysd[d])||p.sys||"";return /play/i.test(n)?"ps":/xbox/i.test(n)?"xb":"pc"};
@@ -1530,7 +1538,7 @@ function railPlay(delay){
   },delay||0);
 }
 function railReset(){railStop();railX=0;railMode="auto";const t=document.getElementById("ptrack");if(t)t.style.transform="translate3d(0,0,0)";railPlay(1500)}
-function railSize(){const r=document.getElementById("prail");if(!r)return;const cs=getComputedStyle(r),w=r.clientWidth-parseFloat(cs.paddingRight||0)-parseFloat(cs.paddingLeft||0);r.style.setProperty("--tw",(w*(innerWidth>=760?0.22:0.46)).toFixed(2)+"px")}
+function railSize(){const r=document.getElementById("prail");if(!r)return;const cs=getComputedStyle(r),w=r.clientWidth-parseFloat(cs.paddingRight||0)-parseFloat(cs.paddingLeft||0);if(!(w>60))return;r.style.setProperty("--tw",(w*(innerWidth>=760?0.22:0.46)).toFixed(2)+"px")}
 let railStarted=false;
 function startRail(){
   const r=document.getElementById("prail");if(!r||railStarted)return;railStarted=true;
