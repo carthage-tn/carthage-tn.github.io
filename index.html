@@ -1593,14 +1593,14 @@ function startRail(){
   railSize();addEventListener("resize",()=>{railX=railCurrent();railSize();if(railAnim)railPlay(0)});
   let drag=null,moved=false,vel=0,glide=0;
   const setX=x=>{railX=railWrap(x);const t=document.getElementById("ptrack");if(t)t.style.transform=`translate3d(${-railX}px,0,0)`};
-  r.addEventListener("pointerdown",e=>{cancelAnimationFrame(glide);railStop();railMode="hand";clearTimeout(railTimer);drag={x:e.clientX,y:e.clientY,o:railX,lx:e.clientX,lt:performance.now()};moved=false;vel=0},{passive:true});
+  document.addEventListener("pointerdown",e=>{if(!e.target.closest||!e.target.closest("#prail"))return;cancelAnimationFrame(glide);railStop();railMode="hand";clearTimeout(railTimer);drag={x:e.clientX,y:e.clientY,o:railX,lx:e.clientX,lt:performance.now()};moved=false;vel=0},{passive:true});
   addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(e.clientY-drag.y))moved=true;if(!moved)return;const now=performance.now();vel=-(e.clientX-drag.lx)/Math.max(1,now-drag.lt);drag.lx=e.clientX;drag.lt=now;setX(drag.o-dx)},{passive:true});
   const up=()=>{if(!drag)return;drag=null;
     let last=performance.now();
     const g=now=>{const dt=Math.min(40,now-last);last=now;if(Math.abs(vel)>0.02){setX(railX+vel*dt);vel*=Math.pow(0.94,dt/16.7);glide=requestAnimationFrame(g)}else{railMode="auto";railPlay(1000)}};
     if(!moved)vel=0;glide=requestAnimationFrame(g)};
   addEventListener("pointerup",up,{passive:true});addEventListener("pointercancel",up,{passive:true});
-  r.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  document.addEventListener("click",e=>{if(moved&&e.target.closest&&e.target.closest("#prail")){e.stopPropagation();e.preventDefault()}moved=false},true);
   document.addEventListener("visibilitychange",()=>{if(document.hidden){railX=railCurrent();railStop()}else if(railMode==="auto")railPlay(300)});
   railReset();
 }
