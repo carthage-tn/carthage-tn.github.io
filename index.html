@@ -1409,9 +1409,7 @@ function waMsg(){
   if(!orderRef) orderRef=newRef();
   const items=cart.map(l=>{const p=byId[l.id];const nm=l.plan.startsWith(p.n.split(" ")[0])?l.plan:(l.plan==="Pro"?p.n:p.n+" — "+l.plan);return `• ${EN_PLAN(nm)} — ${p.topup?"Top up":p.game?DL(p,l.dur):EN_DUR(l.dur)} × ${l.q} : ${dtn(l.q*l.price)}`}).join("\n");
   const po=payObj(),sub=cartTotal(),tot=grandTotal();
-  const end=po.k==="wa"
-    ?`Please let me know the available payment methods and confirm the activation details with me.`
-    :`I will send the payment screenshot or transaction reference in this chat. Please confirm the activation details with me before I pay.`;
+  const end=`Thank you! I'll wait for your message. 😊`;
   return `Bonjour Carthage 👑,\n🛒 New order ${orderRef}\n\nName: ${who.name.trim()}${who.email.trim()?`\nActivation email: ${who.email.trim()}`:""}${who.tel.trim()?`\nPhone: ${who.tel.trim()}`:""}${who.gid.trim()&&cart.some(l=>byId[l.id].topup)?`\nFree Fire player ID: ${who.gid.trim()}`:""}\n\nItems:\n${items}\n\nSubtotal: ${dtn(sub)}${po.fee?`\nOoredoo fee (+20%): ${dtn(tot-sub)}`:""}\nTotal: ${dtn(tot)}\nPreferred payment method: ${EN_PAY[po.k]}${who.ref.trim()?`\nPayment reference: ${who.ref.trim()}`:""}\n\n${end}`;
 }
 const waHref=()=>`https://api.whatsapp.com/send?phone=${WA_NUM}&text=${encodeURIComponent(waMsg())}`;
