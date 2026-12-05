@@ -846,6 +846,11 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;box-sh
 .efwrap{position:absolute;inset:0;container-type:size;pointer-events:none}.efnum{position:absolute;left:72.6cqw;top:calc(50cqh - 26.3cqw);font:400 7cqw/1 "EFNum",sans-serif;color:#000}
 #prail{touch-action:pan-y;overflow-x:hidden!important;overscroll-behavior-x:contain}
 header{background:rgba(20,27,45,.58)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
+
+/* tapfx */
+.card{transition:transform .14s ease,border-color .14s,box-shadow .14s!important}
+.card.tap{transform:scale(.965)!important;border:2px solid #c3101c!important;box-shadow:0 0 10px rgba(195,16,28,.35)!important}
+.card.tap .price,.card.tap .vprice,.card.tap .vprice *{color:#ff2b2b!important}
 </style>
 
 <header>
@@ -1485,7 +1490,7 @@ function copyText(t,el){
 
 /* Events */
 document.addEventListener("click",e=>{
-  const o=e.target.closest("[data-open]");if(o){openProduct(o.dataset.open,o.dataset.plan,o.dataset.dur);return}
+  const o=e.target.closest("[data-open]");if(o){const cd=o.closest(".card")||o;cd.classList.add("tap");setTimeout(()=>{openProduct(o.dataset.open,o.dataset.plan,o.dataset.dur);setTimeout(()=>cd.classList.remove("tap"),400)},260);return}
   const c=e.target.closest("[data-cat]");if(c){filterCat(c.dataset.cat);return}
   if(e.target.closest("#ckHome")){closeAll();goHome();return}
   const pt=e.target.closest("[data-plat]");if(pt){const P_=PLATS[+pt.dataset.plat];renderCats("");showList(P_[0],P_[2].map(i=>byId[i]),["Plates-formes",P_[0]]);if(!P_[2].length){$("#listNote").textContent="";$("#listGrid").innerHTML=`<p class="empty">Les offres ${esc(P_[0])} arrivent bientôt. Écrivez-nous sur WhatsApp pour connaître les disponibilités.</p>`}return}
@@ -1722,4 +1727,8 @@ tip.querySelector('.ios-x').addEventListener('click',()=>tip.hidden=true);
  });
 })();
 </script>
-</body></html>
+<script>(function(){let c=null,x=0,y=0;
+document.addEventListener("pointerdown",e=>{const k=e.target.closest(".card");if(!k)return;c=k;x=e.clientX;y=e.clientY;k.classList.add("tap")},{passive:true});
+document.addEventListener("pointermove",e=>{if(c&&(Math.abs(e.clientX-x)>8||Math.abs(e.clientY-y)>8)){c.classList.remove("tap");c=null}},{passive:true});
+["pointercancel","scroll"].forEach(t=>document.addEventListener(t,()=>{if(c){c.classList.remove("tap");c=null}},{passive:true,capture:true}));
+document.addEventListener("pointerup",()=>{c=null},{passive:true});})();</script></body></html>
