@@ -851,6 +851,12 @@ header{background:rgba(20,27,45,.58)!important;-webkit-backdrop-filter:blur(18px
 .card{transition:transform .14s ease,border-color .14s,box-shadow .14s!important}
 .card.tap{transform:scale(.965)!important;border:2px solid #c3101c!important;box-shadow:0 0 10px rgba(195,16,28,.35)!important}
 .card.tap .price,.card.tap .vprice,.card.tap .vprice *{color:#ff2b2b!important}
+
+/* buyfx */
+#buyNow{transition:background .15s,color .15s}
+#buyNow.btn-buy.busy{background:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.6)!important;pointer-events:none;box-shadow:none!important}
+.btn-buy .spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:rgba(255,255,255,.85);border-radius:50%;animation:bspin .7s linear infinite;flex:0 0 auto}
+@keyframes bspin{to{transform:rotate(360deg)}}
 </style>
 
 <header>
@@ -1513,7 +1519,7 @@ document.addEventListener("click",e=>{
     FB.save(cur.id,stars,tx).then(()=>{rvPick=0;toast(mine?"Votre avis est modifié":"Merci ! Votre avis est publié")}).catch(e=>{console.warn(e);pub.disabled=false;pub.textContent=mine?"Modifier mon avis":"Publier mon avis";toast("Erreur, réessayez")});return}
   const inc=e.target.closest("[data-inc]");if(inc){cart[+inc.dataset.inc].q++;save();renderCart();return}
   const dec=e.target.closest("[data-dec]");if(dec){const i=+dec.dataset.dec;if(--cart[i].q<=0)cart.splice(i,1);save();renderCart();return}
-  if(e.target.closest("#buyNow")){cart=[];addToCart(cur.id,cur.plan,cur.dur);openCart();return}
+  if(e.target.closest("#buyNow")){const bb=e.target.closest("#buyNow");if(bb.classList.contains("busy"))return;const hh=bb.innerHTML;bb.classList.add("busy");bb.innerHTML='<i class="spin"></i>Ajout…';const it=[cur.id,cur.plan,cur.dur];setTimeout(()=>{cart=[];addToCart(it[0],it[1],it[2]);openCart();setTimeout(()=>{bb.classList.remove("busy");bb.innerHTML=hh},300)},500);return}
   if(e.target.closest("#addCart")){addToCart(cur.id,cur.plan,cur.dur);toast("Ajouté au panier");return}
   if(e.target.closest("#howTo")){toast(byId[cur.id].topup?"Profil Free Fire → touchez votre avatar : l'ID est sous votre pseudo":byId[cur.id].game?"Après paiement, vous recevez la clé à activer sur votre plateforme":"Après paiement, nous activons l'abonnement sur votre email");return}
   const pay=e.target.closest("[data-pay]");if(pay){who.pay=pay.dataset.pay;document.querySelectorAll(".pay-o").forEach(x=>x.classList.toggle("on",x===pay));renderMethod();renderFoot();return}
