@@ -857,6 +857,12 @@ header{background:rgba(20,27,45,.58)!important;-webkit-backdrop-filter:blur(18px
 #buyNow.btn-buy.busy{background:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.6)!important;pointer-events:none;box-shadow:none!important}
 .btn-buy .spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:rgba(255,255,255,.85);border-radius:50%;animation:bspin .7s linear infinite;flex:0 0 auto}
 @keyframes bspin{to{transform:rotate(360deg)}}
+
+/* wafx */
+#sendWa{transition:transform .1s,box-shadow .1s,filter .1s}
+#sendWa:active,#sendWa.press{transform:translateY(4px) scale(.97);box-shadow:0 0 0 #0e6b35!important;filter:brightness(.85)}
+#sendWa.busy{filter:brightness(.92)}
+#sendWa .spin{width:20px;height:20px;border:2.5px solid rgba(3,33,15,.25);border-top-color:#03210f;border-radius:50%;animation:bspin .7s linear infinite;display:inline-block;vertical-align:-4px;margin-right:10px}
 </style>
 
 <header>
@@ -1737,4 +1743,4 @@ tip.querySelector('.ios-x').addEventListener('click',()=>tip.hidden=true);
 document.addEventListener("pointerdown",e=>{const k=e.target.closest(".card");if(!k)return;c=k;x=e.clientX;y=e.clientY;k.classList.add("tap")},{passive:true});
 document.addEventListener("pointermove",e=>{if(c&&(Math.abs(e.clientX-x)>8||Math.abs(e.clientY-y)>8)){c.classList.remove("tap");c=null}},{passive:true});
 ["pointercancel","scroll"].forEach(t=>document.addEventListener(t,()=>{if(c){c.classList.remove("tap");c=null}},{passive:true,capture:true}));
-document.addEventListener("pointerup",()=>{c=null},{passive:true});})();</script><script>window.addEventListener("load",function(){var q=window.__ownerMsg;if(q!=="1"&&q!=="0")return;setTimeout(function(){try{toast(q==="1"?"✅ Mode propriétaire activé — vos visites ne sont plus comptées":"Mode propriétaire désactivé");clearTimeout(toast.t);toast.t=setTimeout(function(){document.getElementById("toast").hidden=true},4000)}catch(e){}history.replaceState(null,"",location.pathname)},600)});</script></body></html>
+document.addEventListener("pointerup",()=>{c=null},{passive:true});})();</script><script>window.addEventListener("load",function(){var q=window.__ownerMsg;if(q!=="1"&&q!=="0")return;setTimeout(function(){try{toast(q==="1"?"✅ Mode propriétaire activé — vos visites ne sont plus comptées":"Mode propriétaire désactivé");clearTimeout(toast.t);toast.t=setTimeout(function(){document.getElementById("toast").hidden=true},4000)}catch(e){}history.replaceState(null,"",location.pathname)},600)});</script><script>document.addEventListener("click",function(e){var a=e.target.closest("#sendWa");if(!a||a.classList.contains("busy"))return;a.classList.add("press","busy");var sp=a.querySelectorAll("span")[0];var old=sp?sp.innerHTML:"";if(sp)sp.innerHTML='<i class="spin"></i>Ouverture de WhatsApp…';setTimeout(function(){a.classList.remove("busy");if(sp)sp.innerHTML=old},500)},true);</script><script>(function(){var t=null;document.addEventListener("pointerdown",function(e){var a=e.target.closest("#sendWa");if(a){t=a;a.classList.add("press")}},{passive:true});["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(){if(t){var a=t;setTimeout(function(){a.classList.remove("press")},120);t=null}},{passive:true})})})();</script></body></html>
