@@ -123,7 +123,7 @@ function inP(p){const s=since(p);const src=(p==="12m"&&YEAR)?YEAR:V;return src.f
 const uniq=a=>new Set(a.map(v=>v.uid)).size;
 /* ---------- GA style chart ---------- */
 function nice(x){const e=10**Math.floor(Math.log10(x)),f=x/e;for(const n of[1,2,5,10])if(f<=n)return n*e}
-function chartSVG(vals,labels,every){const W=330,H=190,mx=Math.max(...vals,1),st=Math.max(1,nice(mx/5)),top=st*6,x0=22,x1=W-34,yt=8,yb=H-28,n=vals.length;
+function chartSVG(vals,labels,every){const W=330,H=190,mx=Math.max(...vals,1),st=Math.max(2,nice(mx/6)),top=st*6,x0=22,x1=W-34,yt=8,yb=H-28,n=vals.length;
  const X=i=>n<2?(x0+x1)/2:x0+(x1-x0)*i/(n-1),Y=v=>yb-(yb-yt)*v/top;let g="";
  for(let k=1;k<=6;k++)g+=`<line x1="${x0}" x2="${x1}" y1="${Y(k*st)}" y2="${Y(k*st)}" stroke="#dadce0"/><text x="${x1+8}" y="${Y(k*st)+4}" font-size="12" fill="#5f6368">${k*st}</text>`;
  g+=`<text x="${x1+8}" y="${yb+4}" font-size="12" fill="#5f6368">0</text><line x1="${x0}" x2="${x1}" y1="${yb}" y2="${yb}" stroke="#3c4043" stroke-width="1.2"/>`;
