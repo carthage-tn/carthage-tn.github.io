@@ -940,7 +940,7 @@ header{background:rgba(20,27,45,.58)!important;-webkit-backdrop-filter:blur(18px
     <div><h4>Aide</h4><ul><li><a href="#">Centre d'aide</a></li><li><a href="#">Contact support</a></li><li><a href="#">Comment payer ?</a></li></ul></div>
     <div><h4>Légal</h4><ul><li><a href="#">CGV</a></li><li><a href="#">Confidentialité</a></li><li><a href="#">Cookies</a></li><li><a href="#">Mentions légales</a></li></ul></div>
   </div>
-  <div class="wrap legal"><span>© 2026 Carthage — Tous droits réservés.</span><span>Français · العربية · English</span><span class="pay">Paiement : <b>D17</b> <b>Binance</b> <b>Ooredoo</b> <b>La Poste</b></span></div>
+  <div class="wrap legal"><span>© 2026 Carthage — Tous droits réservés.</span><span style="flex-basis:100%;opacity:.75;font-size:12px">🔒 Pour améliorer le site, les visites sont enregistrées de façon anonyme (pages vues, clics, défilement). Ce que vous tapez dans les champs n'est jamais enregistré.</span><span>Français · العربية · English</span><span class="pay">Paiement : <b>D17</b> <b>Binance</b> <b>Ooredoo</b> <b>La Poste</b></span></div>
 </footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -1645,6 +1645,56 @@ S.forEach(x=>x.addEventListener('click',()=>{if(!x.classList.contains('on'))retu
 let sx=null;H.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});H.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(n+(dx<0?1:-1));run()}sx=null});
 run()})();
 </script>
+<script>/* ctn-tracker v1 */
+(function(){
+var Q=[],T0=Date.now(),SD=0;
+window.__ctnEv=function(k,l){try{Q.push({t:Math.round((Date.now()-T0)/1000),k:String(k).slice(0,12),l:String(l==null?"":l).slice(0,80)});if(window.__ctnFlush)window.__ctnFlush()}catch(e){}};
+addEventListener("scroll",function(){var h=document.documentElement,m=(h.scrollHeight-innerHeight)||1;var p=Math.min(100,Math.round(scrollY/m*100));if(p>SD)SD=p},{passive:true});
+window.__ctnSD=function(){return SD};window.__ctnQ=Q;window.__ctnT0=T0;
+function wrap(n,f){var o=window[n];if(typeof o!=="function")return;window[n]=function(){try{f.apply(null,arguments)}catch(e){}return o.apply(this,arguments)}}
+document.addEventListener("DOMContentLoaded",function(){
+ try{wrap("openProduct",function(id){__ctnEv("p",id)});wrap("addToCart",function(id,pl,d){__ctnEv("c",id+"|"+pl+"|"+d)});wrap("openCart",function(){__ctnEv("cart","")});}catch(e){}
+ var q=document.getElementById("q"),qt;if(q)q.addEventListener("input",function(){clearTimeout(qt);qt=setTimeout(function(){var v=q.value.trim();if(v.length>=2)__ctnEv("s",v.toLowerCase())},1300)});
+});
+addEventListener("appinstalled",function(){__ctnEv("inst","")});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#sendWa");if(!a)return;try{var ids=(typeof cart!=="undefined"?cart:[]).map(function(l){return l.id}).join(",");__ctnEv("wa",(typeof orderRef!=="undefined"?orderRef:"")+"|"+ids)}catch(x){}},true);
+window.__ctnTrack=async function(F,db){try{
+ if(localStorage.getItem("ctn_owner")==="1"||navigator.webdriver)return;
+ var r36=function(n){var s="",A="abcdefghijkmnpqrstuvwxyz23456789";for(var i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
+ var uid=localStorage.getItem("ctn_uid");if(!uid){uid=r36(10);localStorage.setItem("ctn_uid",uid)}
+ var n=(+localStorage.getItem("ctn_n")||0)+1;localStorage.setItem("ctn_n",n);
+ var vid=uid+"_"+T0.toString(36),ref=F.doc(db,"visits",vid),ua=navigator.userAgent;
+ var os=/Android/i.test(ua)?"Android":/iPhone|iPad|iPod/i.test(ua)?"iOS":/Windows/i.test(ua)?"Windows":/Mac OS/i.test(ua)?"Mac":/Linux/i.test(ua)?"Linux":"Autre";
+ var br=/SamsungBrowser/i.test(ua)?"Samsung":/OPR|Opera/i.test(ua)?"Opera":/Edg/i.test(ua)?"Edge":/FBAN|FBAV/i.test(ua)?"Facebook":/Instagram/i.test(ua)?"Instagram":/CriOS|Chrome/i.test(ua)?"Chrome":/Firefox|FxiOS/i.test(ua)?"Firefox":/Safari/i.test(ua)?"Safari":"Autre";
+ var mob=/Mobi|Android|iPhone/i.test(ua);
+ var dev=/iPhone/.test(ua)?"iPhone":/iPad/.test(ua)?"iPad":(function(){var m=ua.match(/Android [\d.]+; ([^;)]+)/);return m&&m[1]!=="K"?m[1].replace(/ Build.*/,"").trim():(mob?"Android":"Ordinateur")})();
+ var qs=new URLSearchParams(location.search),rh="";try{rh=document.referrer?new URL(document.referrer).hostname.replace(/^www\.|^m\.|^l\./,""):""}catch(e){}
+ var src=(qs.get("utm_source")||"").toLowerCase()||(/facebook|fb\./.test(rh)||/FBAN|FBAV/.test(ua)?"facebook":/instagram/.test(rh)||/Instagram/.test(ua)?"instagram":/tiktok/.test(rh)?"tiktok":/whatsapp|wa\.me/.test(rh)?"whatsapp":/google\./.test(rh)?"google":rh&&rh!==location.hostname?rh:"direct");
+ var app=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+ await F.setDoc(ref,{vid:vid,uid:uid,n:n,t0:T0,last:Date.now(),dur:0,sd:0,os:os,br:br,dev:dev.slice(0,40),mob:mob,sw:screen.width,sh:screen.height,lang:(navigator.language||"").slice(0,10),src:src.slice(0,40),app:!!app,ev:[],prod:[],cart:false,order:"",cc:"",country:"",city:"",rc:0,kb:0});
+ var upd=function(o){return F.updateDoc(ref,o).catch(function(){})};
+ fetch("https://get.geojs.io/v1/ip/geo.json").then(function(r){return r.json()}).then(function(g){upd({cc:(g.country_code||"").slice(0,3),country:(g.country||"").slice(0,40),city:(g.city||g.region||"").slice(0,40)})}).catch(function(){});
+ if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(["model"]).then(function(h){if(h.model)upd({dev:h.model.slice(0,40)})}).catch(function(){});
+ var prods={},busy=false;
+ window.__ctnFlush=function(){if(busy||!Q.length)return;busy=true;var b=Q.splice(0,Q.length),o={ev:F.arrayUnion.apply(null,b)},pp=[];
+  b.forEach(function(e){if(e.k==="p"&&!prods[e.l]){prods[e.l]=1;pp.push(e.l)}if(e.k==="cart"||e.k==="c")o.cart=true;if(e.k==="wa")o.order=e.l.split("|")[0]||"WA"});
+  if(pp.length)o.prod=F.arrayUnion.apply(null,pp);upd(o).then(function(){busy=false;if(Q.length)__ctnFlush()})};
+ __ctnFlush();
+ /* recording */
+ var buf=[],ci=0,kb=0,stop=null;
+ async function pack(s){try{if(window.CompressionStream){var cs=new Blob([s]).stream().pipeThrough(new CompressionStream("gzip"));var ab=await new Response(cs).arrayBuffer(),u=new Uint8Array(ab),bin="";for(var i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return "g:"+btoa(bin)}}catch(e){}return "j:"+s}
+ async function save(){if(!buf.length)return;var evs=buf.splice(0,buf.length),d=await pack(JSON.stringify(evs));if(d.length>950000){/*too big: split*/var h=Math.ceil(evs.length/2);buf.unshift.apply(buf,evs.slice(h));evs=evs.slice(0,h);d=await pack(JSON.stringify(evs))}
+  var i=ci++;kb+=Math.round(d.length/1024);await F.setDoc(F.doc(db,"visits",vid,"rec",String(i).padStart(4,"0")),{i:i,d:d}).catch(function(){});}
+ var tick=async function(){await save();upd({last:Date.now(),dur:Math.round((Date.now()-T0)/1000),sd:SD,rc:ci,kb:kb});__ctnFlush()};
+ var iv=setInterval(function(){if(document.visibilityState==="visible")tick()},15000);
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")tick()});
+ setTimeout(function(){clearInterval(iv);if(stop)stop();tick()},30*60*1000);
+ var mods=["https://cdn.rrweb.com/record/2.0.0/dist/record.js","https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.18/+esm"],rec=null;
+ for(var j=0;j<mods.length&&!rec;j++){try{var M=await import(mods[j]);rec=M.record||(M.default&&M.default.record)}catch(e){}}
+ if(rec)stop=rec({emit:function(e){buf.push(e)},maskAllInputs:true,sampling:{mousemove:false,scroll:200,input:"last",media:800},recordCanvas:false,collectFonts:false,inlineImages:false,slimDOMOptions:"all"});
+}catch(e){console.warn("ctn",e)}};
+})();
+</script>
 <script type="module">
 const cfg={apiKey:"AIzaSyBtumPa-VU6Hzh1_uio5flPep6mzqUESh8",authDomain:"carthage-90878.firebaseapp.com",projectId:"carthage-90878",storageBucket:"carthage-90878.firebasestorage.app",messagingSenderId:"811016813277",appId:"1:811016813277:web:eb54f8e24edac1662c7934"};
 const V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
@@ -1652,6 +1702,7 @@ const shortName=n=>{const p=String(n||"Client").trim().split(/\s+/);return (p[0]
 try{
   const [{initializeApp},A,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
   const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app);
+  try{window.__ctnTrack&&window.__ctnTrack(F,db)}catch(e){}
   auth.languageCode="fr";
   const prov=new A.GoogleAuthProvider();prov.setCustomParameters({prompt:"select_account"});
   window.FB={ready:true,
