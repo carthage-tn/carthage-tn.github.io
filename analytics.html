@@ -107,7 +107,7 @@ let F=null,db=null,auth=null,V=[],YEAR=null,NOTES={},tab="home",sub={home:"now",
 const DAY=864e5,now=()=>Date.now();
 const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
 const flag=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt())):"🌐";
-const fmtD=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const fmtD=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
 const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 const MON=["جانفي","فيفري","مارس","أفريل","ماي","جوان","جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const MEN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -150,7 +150,7 @@ function renderHome(){const el=$("#pg-home"),s=sub.home;
   const list=inP(per.home),sr=series(per.home,list),tot=uniq(list);
   const PL={today:"اليوم","7d":"آخر 7 أيام",month:"هذا الشهر","12m":"آخر 12 شهر"};
   el.innerHTML=`<div class="hd"><div><b>Carthage 👑 Analytics</b><small>لوحة الزوار</small></div><div style="display:flex;flex-direction:column;align-items:center"><div class="ic" id="bell">🔔${nb?`<i>${nb}</i>`:""}</div><div class="live"><i></i>${live.length} الآن</div></div></div>
-  <div class="cards"><div class="c"><div class="n">${uniq(T)}</div><div class="l">زوار اليوم</div></div><div class="c"><div class="n">${fmtD(T.length?T.reduce((a,v)=>a+(v.dur||0),0)/T.length:0)}</div><div class="l">متوسط المدة</div></div><div class="c"><div class="n">${T.filter(ordered).length}</div><div class="l">طلبات واتساب</div></div></div>
+  <div class="cards"><div class="c"><div class="n">${uniq(T)}</div><div class="l">زوار اليوم</div></div><div class="c"><div class="n">${fmtD(T.reduce((a,v)=>a+(v.dur||0),0))}</div><div class="l">مجموع وقت الزوار</div></div><div class="c"><div class="n">${T.filter(ordered).length}</div><div class="l">طلبات واتساب</div></div></div>
   ${periodTabs("home")}<div class="box"><div style="font-size:13.5px;color:#3c4043">عدد الزوار · ${PL[per.home]}</div><div style="font:500 30px Roboto,'DM Sans';margin-bottom:4px">${tot}</div>${chartSVG(sr.vals,sr.lab,sr.every)}</div>
   ${live.length?`<h4>🟢 في موقعك الآن</h4>${live.map(vrow).join("")}`:""}<h4>آخر الزوار</h4>${V.filter(v=>!isLive(v)).slice(0,12).map(vrow).join("")||'<div class="empty">لا يوجد زوار بعد — شارك رابط موقعك 😊</div>'}`}
  else if(s==="all"){let L=inP(per.all);const q=filt.q.trim().toLowerCase();
@@ -176,7 +176,7 @@ function renderVis(){const el=$("#pg-vis"),y0=sod(now())-DAY,Y=V.filter(v=>v.t0>
  const N=notifs().slice(0,12);
  el.innerHTML=`<div class="hd"><div><b>👥 الزوار</b><small>الإشعارات والملخّص</small></div></div>
  ${N.length?N.map(v=>`<div class="v" data-prof="${esc(v.uid)}"><div class="ic" style="background:#1a73e8;border:0">${ordered(v)?"🛒":"👀"}</div><div class="i"><b>${ordered(v)?"طلب واتساب جديد ✅":"زائر جديد في الموقع"}</b><span>${flag(v.cc)} ${esc(v.city||v.country||"")} · ${esc(devN(v.dev))} · ${esc((v.prod||[]).map(pname).slice(0,2).join("، ")||"الرئيسية")} · ${dlabel(v.t0)} ${hm(v.t0)}</span></div></div>`).join(""):'<div class="empty">لا توجد إشعارات جديدة</div>'}
- <div class="box"><h5>🌙 ملخّص أمس</h5><div class="grid3"><div><div class="num g">${uniq(Y)}</div><small>زائر</small></div><div><div class="num gr">${Y.filter(ordered).length}</div><small>طلب واتساب</small></div><div><div class="num">${fmtD(Y.length?Y.reduce((a,v)=>a+(v.dur||0),0)/Y.length:0)}</div><small>متوسط المدة</small></div></div>
+ <div class="box"><h5>🌙 ملخّص أمس</h5><div class="grid3"><div><div class="num g">${uniq(Y)}</div><small>زائر</small></div><div><div class="num gr">${Y.filter(ordered).length}</div><small>طلب واتساب</small></div><div><div class="num">${fmtD(Y.reduce((a,v)=>a+(v.dur||0),0))}</div><small>مجموع وقت الزوار</small></div></div>
  <div class="note">🏆 أكثر منتج: <b class="g">${top?esc(pname(top[0])):"—"}</b>${ch!==null?` · ${ch>=0?"📈 +":"📉 "}${ch}% عن الأسبوع الماضي`:""}</div></div>
  <div class="box"><h5>📲 تطبيق Carthage <span>هذا الشهر</span></h5><div class="grid3"><div><div class="num g">${ins}</div><small>تثبيت (Android)</small></div><div><div class="num">${ap.length}</div><small>فتح من التطبيق</small></div><div><div class="num gr">${uniq(ap)}</div><small>مستخدم</small></div></div></div>
  <div class="box"><h5>⚙️ التنبيهات</h5><div class="row"><div class="x">تنبيه عند طلب واتساب جديد<small>يعمل عندما يكون التطبيق مفتوحًا</small></div><button class="tag ${localStorage.getItem("ana_n_ord")!=="0"?"on":""}" data-tog="ana_n_ord">${localStorage.getItem("ana_n_ord")!=="0"?"مفعّل":"متوقف"}</button></div>
