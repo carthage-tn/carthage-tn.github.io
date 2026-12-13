@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.carthage.analytics",
+    "sha256_cert_fingerprints": ["2E:73:1E:E4:A6:57:84:07:4E:85:53:81:22:69:3A:82:17:8A:E6:1A:32:96:46:85:C1:F5:AB:75:DB:6F:9A:93"]
+  }
+}]
