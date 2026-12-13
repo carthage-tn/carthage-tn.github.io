@@ -1689,8 +1689,9 @@ window.__ctnTrack=async function(F,db){try{
  var iv=setInterval(function(){if(document.visibilityState==="visible")tick()},15000);
  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")tick()});
  setTimeout(function(){clearInterval(iv);if(stop)stop();tick()},30*60*1000);
- var mods=["https://cdn.rrweb.com/record/2.0.0/dist/record.js","https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.18/+esm"],rec=null;
- for(var j=0;j<mods.length&&!rec;j++){try{var M=await import(mods[j]);rec=M.record||(M.default&&M.default.record)}catch(e){}}
+ var rec=null,ld=function(u){return new Promise(function(ok,no){var t=document.createElement("script");t.src=u;t.onload=ok;t.onerror=no;document.head.appendChild(t)})};
+ var mods=["rrweb-record.js","https://cdn.jsdelivr.net/npm/@rrweb/record@2.0.0-alpha.18/dist/record.umd.min.cjs"];
+ for(var j=0;j<mods.length&&!rec;j++){try{await ld(mods[j]);var M=window.rrweb||window.rrwebRecord;rec=M&&(M.record||(M.default&&M.default.record))}catch(e){}}
  if(rec)stop=rec({emit:function(e){buf.push(e)},maskAllInputs:true,sampling:{mousemove:false,scroll:200,input:"last",media:800},recordCanvas:false,collectFonts:false,inlineImages:false,slimDOMOptions:"all"});
 }catch(e){console.warn("ctn",e)}};
 })();

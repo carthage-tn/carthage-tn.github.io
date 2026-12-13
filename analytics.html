@@ -77,6 +77,7 @@ textarea{width:100%;border:1px solid #dadce0;border-radius:10px;padding:8px 10px
 .modal{position:fixed;inset:0;background:#0006;z-index:70;display:flex;align-items:flex-end}
 .modal>div{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:16px;max-height:80vh;overflow:auto}
 .demo{background:#fef7e0;color:#b06000;text-align:center;font-size:12.5px;padding:4px;font-weight:700}
+#player{direction:ltr}
 </style></head><body>
 <div id="login" class="hide"><div class="c">👑</div><h1>Carthage Analytics</h1><p>لوحة زوار موقعك — خاصة بك فقط</p>
 <button class="gbtn" id="gbtn"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>تسجيل الدخول بحساب Google</button>
@@ -243,8 +244,11 @@ async function openProfile(uid){const L=(YEAR||V).filter(v=>v.uid===uid).sort((a
  $("#sv").onclick=async()=>{note.text=$("#nt").value.slice(0,2000);NOTES[uid]=note;if(!DEMO)try{await FB.F.setDoc(FB.F.doc(db,"notes",uid),{text:note.text,tags:note.tags,ts:Date.now()})}catch(e){toast("لم يتم الحفظ ❌");return}toast("تم الحفظ ✅")}};
  draw()}
 let PLAYER=null;
-async function loadPlayer(){if(PLAYER)return PLAYER;const opts=[["https://cdn.rrweb.com/rrweb-player/2.0.0/rrweb-player.js","https://cdn.rrweb.com/rrweb-player/2.0.0/style.css"],["https://cdn.jsdelivr.net/npm/rrweb-player@2.0.0-alpha.18/+esm","https://cdn.jsdelivr.net/npm/rrweb-player@2.0.0-alpha.18/dist/style.css"]];
- for(const[js,css]of opts){try{const M=await import(js);const l=document.createElement("link");l.rel="stylesheet";l.href=css;document.head.appendChild(l);PLAYER=M.default||M.rrwebPlayer||M;return PLAYER}catch(e){}}throw new Error("player")}
+async function loadPlayer(){if(PLAYER)return PLAYER;
+ const opts=[["rrweb-player.js","rrweb-player.css"],["https://cdn.jsdelivr.net/npm/rrweb-player@2.0.0-alpha.18/dist/rrweb-player.umd.min.cjs","https://cdn.jsdelivr.net/npm/rrweb-player@2.0.0-alpha.18/dist/style.css"]];
+ const css=h=>new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href=h;l.onload=ok;l.onerror=no;document.head.appendChild(l)});
+ const js=h=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=h;t.onload=ok;t.onerror=no;document.head.appendChild(t)});
+ for(const[j,c]of opts){try{await css(c);await js(j);const M=window.rrwebPlayer;if(M){PLAYER=M.default||M;return PLAYER}}catch(e){}}throw new Error("player")}
 async function unpack(d){if(d.startsWith("j:"))return JSON.parse(d.slice(2));const bin=atob(d.slice(2)),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const s=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();return JSON.parse(s)}
 const EVN={p:"فتح",c:"أضاف للسلة",cart:"فتح السلة",s:"بحث عن",wa:"أرسل طلب واتساب ✅",inst:"ثبّت التطبيق 📲"};
 async function openReplay(vid){const v=(YEAR||V).find(x=>x.vid===vid);if(!v)return;const ov=$("#ov");ov.classList.remove("hide");
