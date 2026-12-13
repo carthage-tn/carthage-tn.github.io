@@ -258,10 +258,15 @@ async function openReplay(vid){const v=(YEAR||V).find(x=>x.vid===vid);if(!v)retu
  <button class="btn brd" id="del">🗑️ حذف هذه الزيارة</button>`;
  $("#cls").onclick=()=>{ov.classList.add("hide");ov.innerHTML=""};
  $("#del").onclick=()=>confirmBox("حذف هذه الزيارة وتسجيلها نهائيًا؟",async()=>{if(!DEMO){try{const s=await FB.F.getDocs(FB.F.collection(db,"visits",vid,"rec"));for(const d of s.docs)await FB.F.deleteDoc(d.ref);await FB.F.deleteDoc(FB.F.doc(db,"visits",vid))}catch(e){toast("لم يتم الحذف ❌");return}}V=V.filter(x=>x.vid!==vid);if(YEAR)YEAR=YEAR.filter(x=>x.vid!==vid);$("#cls").click();render();toast("تم الحذف ✅")});
- try{let evs=[];if(DEMO){evs=demoRec()}else{const s=await FB.F.getDocs(FB.F.query(FB.F.collection(db,"visits",vid,"rec"),FB.F.orderBy("i")));for(const d of s.docs)evs=evs.concat(await unpack(d.data().d))}
+ try{let evs=[];if(DEMO){evs=demoRec()}else{const s=await FB.F.getDocs(FB.F.query(FB.F.collection(db,"visits",vid,"rec"),FB.F.orderBy("i")));window.__nch=s.docs.length;for(const d of s.docs){try{evs=evs.concat(await unpack(d.data().d))}catch(e){}}}
+  const nch=DEMO?0:(window.__nch||0);evs.sort((x,y)=>x.timestamp-y.timestamp);
+  const fi=evs.findIndex(e=>e.type===2);
+  const diag=`<div style="font-size:11px;color:#80868b;direction:ltr;text-align:center;margin-top:6px">chunks ${nch} · events ${evs.length} · snapshot ${fi>=0?"✓":"✗"}</div>`;
+  if(evs.length>=2&&fi<0){$("#player").innerHTML='<div class="empty">بداية هذه الزيارة لم تُحفظ، لذلك لا يمكن عرض الفيديو 😕<br>الزيارات الجديدة تُحفظ بشكل أفضل.</div>'+diag;return}
+  if(fi>0){let m=-1;for(let k=fi;k>=0;k--)if(evs[k].type===4){m=k;break}evs=m>=0?evs.slice(m):evs.slice(fi)}
   if(evs.length<2){$("#player").innerHTML='<div class="empty">التسجيل غير متوفر لهذه الزيارة (الزيارة قصيرة جدًا)</div>';return}
   const P=await loadPlayer(),meta=evs.find(e=>e.type===4),w=meta?meta.data.width:390,h=meta?meta.data.height:800,W=Math.min(innerWidth-24,420),H=Math.min(innerHeight*0.62,W*h/w);
-  $("#player").innerHTML="";new P({target:$("#player"),props:{events:evs,width:W,height:H,autoPlay:true,speedOption:[1,2,4],skipInactive:true}})}
+  $("#player").innerHTML="";new P({target:$("#player"),props:{events:evs,width:W,height:H,autoPlay:true,speedOption:[1,2,4],skipInactive:true}});$("#player").insertAdjacentHTML("afterend",diag)}
  catch(e){console.warn(e);$("#player").innerHTML='<div class="empty">تعذّر تحميل الجولة 😕</div>'}}
 function confirmBox(msg,ok){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div><b style="font-size:16px">${msg}</b><button class="btn brd" id="cy">نعم، احذف</button><button class="btn bgr" id="cn">إلغاء</button></div>`;document.body.appendChild(m);m.querySelector("#cn").onclick=()=>m.remove();m.querySelector("#cy").onclick=()=>{m.remove();ok()};m.onclick=e=>{if(e.target===m)m.remove()}}
 function openNotifs(){localStorage.setItem("ana_seen",String(now()));tab="vis";render()}

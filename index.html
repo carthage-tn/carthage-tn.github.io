@@ -1692,7 +1692,7 @@ window.__ctnTrack=async function(F,db){try{
  var rec=null,ld=function(u){return new Promise(function(ok,no){var t=document.createElement("script");t.src=u;t.onload=ok;t.onerror=no;document.head.appendChild(t)})};
  var mods=["rrweb-record.js","https://cdn.jsdelivr.net/npm/@rrweb/record@2.0.0-alpha.18/dist/record.umd.min.cjs"];
  for(var j=0;j<mods.length&&!rec;j++){try{await ld(mods[j]);var M=window.rrweb||window.rrwebRecord;rec=M&&(M.record||(M.default&&M.default.record))}catch(e){}}
- if(rec)stop=rec({emit:function(e){buf.push(e)},maskAllInputs:true,sampling:{mousemove:false,scroll:200,input:"last",media:800},recordCanvas:false,collectFonts:false,inlineImages:false,slimDOMOptions:"all"});
+ if(rec)stop=rec({emit:function(e){buf.push(e)},maskAllInputs:true,sampling:{mousemove:false,scroll:200,input:"last",media:800},recordCanvas:false,collectFonts:false,inlineImages:false,slimDOMOptions:"all",checkoutEveryNms:60000});setTimeout(save,300);
 }catch(e){console.warn("ctn",e)}};
 })();
 </script>
