@@ -152,7 +152,7 @@ function renderHome(){const el=$("#pg-home"),s=sub.home;
   el.innerHTML=`<div class="hd"><div><b>Carthage 👑 Analytics</b><small>لوحة الزوار</small></div><div style="display:flex;flex-direction:column;align-items:center"><div class="ic" id="bell">🔔${nb?`<i>${nb}</i>`:""}</div><div class="live"><i></i>${live.length} الآن</div></div></div>
   <div class="cards"><div class="c"><div class="n">${uniq(T)}</div><div class="l">زوار اليوم</div></div><div class="c"><div class="n">${fmtD(T.reduce((a,v)=>a+(v.dur||0),0))}</div><div class="l">مجموع وقت الزوار</div></div><div class="c"><div class="n">${T.filter(ordered).length}</div><div class="l">طلبات واتساب</div></div></div>
   ${periodTabs("home")}<div class="box"><div style="font-size:13.5px;color:#3c4043">عدد الزوار · ${PL[per.home]}</div><div style="font:500 30px Roboto,'DM Sans';margin-bottom:4px">${tot}</div>${chartSVG(sr.vals,sr.lab,sr.every)}</div>
-  ${live.length?`<h4>🟢 في موقعك الآن</h4>${live.map(vrow).join("")}`:""}<h4>آخر الزوار</h4>${V.filter(v=>!isLive(v)).slice(0,12).map(vrow).join("")||'<div class="empty">لا يوجد زوار بعد — شارك رابط موقعك 😊</div>'}`}
+  ${live.length?`<h4>🟢 في موقعك الآن</h4>${live.map(vrow).join("")}`:""}<h4>آخر الزوار</h4>${(()=>{const R=V.filter(v=>!isLive(v));return (R.slice(0,window.LASTN||12).map(vrow).join("")||'<div class="empty">لا يوجد زوار بعد — شارك رابط موقعك 😊</div>')+(R.length>(window.LASTN||12)?`<button id="moreV" style="display:block;width:100%;margin:10px 0 4px;padding:13px;border:1px solid #dadce0;border-radius:14px;background:#fff;color:#1a73e8;font:600 15px inherit;cursor:pointer">عرض الكل ⬇️ (${R.length-(window.LASTN||12)} زائر آخر)</button>`:"")})()}`}
  else if(s==="all"){let L=inP(per.all);const q=filt.q.trim().toLowerCase();
   if(q)L=L.filter(v=>[v.city,v.country,v.dev,devN(v.dev),v.os,v.br,v.src,v.order,...(v.prod||[]).map(pname)].join(" ").toLowerCase().includes(q));
   if(filt.st==="ord")L=L.filter(ordered);if(filt.st==="cart")L=L.filter(v=>v.cart&&!ordered(v));if(filt.st==="ret")L=L.filter(v=>v.n>1);
@@ -275,7 +275,7 @@ const SUBS={home:[["now","الآن"],["all","الكل"],["order","🔎 رقم ا
 function render(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="pg-"+tab));
  const S=SUBS[tab];$("#sub").innerHTML=S?S.map(([k,l])=>`<button data-sub="${k}" class="${sub[tab]===k?"on":""}">${l}</button>`).join(""):`<button class="on">${tab==="vis"?"📅 اليوم":"⚙️ الإعدادات"}</button>`;
  ({home:renderHome,vis:renderVis,sales:renderSales,aud:renderAud,more:renderMore})[tab]()}
-document.addEventListener("click",async e=>{const t=e.target.closest("button,[data-prof],#bell");if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest("button,[data-prof],#bell");if(!t)return;if(t.id==="moreV"){const y=scrollY;window.LASTN=1e9;render();scrollTo(0,y);return}
  if(t.closest("nav")&&t.dataset.t){tab=t.dataset.t;scrollTo(0,0);render();return}
  if(t.dataset.sub){sub[tab]=t.dataset.sub;scrollTo(0,0);render();return}
  if(t.dataset.per){const[k,p]=t.dataset.per.split(":");per[k]=p;if(p==="12m")await loadYear();render();return}
