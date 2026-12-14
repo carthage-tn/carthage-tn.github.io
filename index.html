@@ -772,6 +772,9 @@ nav.cats{margin:0 1.5vw!important;padding:5px 6px!important;border-radius:2px!im
 .psave{color:#22c55e;font-weight:600;font-size:16px;margin:0 0 14px}
 #hero .hs{pointer-events:none}#hero .hs.on{pointer-events:auto}
 #hero .hs.fit img{object-fit:contain;position:relative;z-index:1}
+#hero.gcon .hwave,#hero.gcon::after{display:none}
+#hero.gcon .hdots{bottom:1.2%}
+@media (max-width:759px){#hero .hs[data-id="gc"] img:not(.hbg){object-fit:cover}#hero .hs[data-id="gc"] img.hbg{display:none}}
 #hero .hs.fit img.hbg{position:absolute;inset:0;object-fit:cover;filter:blur(18px) brightness(.85);transform:scale(1.2);z-index:0}
 #hero{transition:aspect-ratio .6s ease}
 #hero .hs[data-ar="1"]{}
@@ -884,10 +887,11 @@ header{background:rgba(20,27,45,.58)!important;-webkit-backdrop-filter:blur(18px
 <main id="main">
   <div id="homeView">
     <div id="hero">
-      <div class="hs on" data-id="fc27"><img alt="EA Sports FC 27" src="" data-img="IMG_FC27"></div>
+      <div class="hs on fit" data-id="gc" data-ar="1"><img class="hbg" alt="" src="" data-img="IMG_GC"><img alt="ChatGPT Plus + Claude Pro" src="" data-img="IMG_GC"></div>
+      <div class="hs" data-id="fc27"><img alt="EA Sports FC 27" src="" data-img="IMG_FC27"></div>
       <div class="hs fit" data-id="capcut"><img class="hbg" alt="" src="" data-img="IMG_HCAP"><img alt="CapCut Pro" src="" data-img="IMG_HCAP"></div>
       <div class="hs" data-id="gta6"><img alt="GTA VI" src="" data-img="IMG_GTA6"></div>
-      <div class="hdots"><i class="on"></i><i></i><i></i></div>
+      <div class="hdots"><i class="on"></i><i></i><i></i><i></i></div>
       <div class="hwave"><svg class="hw1" viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 22 C66 11 133 11 200 22 S333 33 400 22 C466 11 533 11 600 22 S733 33 800 22 L800 40 L0 40 Z" fill="rgba(11,17,32,.55)"/></svg><svg class="hw2" viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 25 C66 16 133 16 200 25 S333 34 400 25 C466 16 533 16 600 25 S733 34 800 25" fill="none" stroke="rgba(255,90,120,.45)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 25 C66 16 133 16 200 25 S333 34 400 25 C466 16 533 16 600 25 S733 34 800 25 L800 40 L0 40 Z" fill="#0b1120"/></svg></div>
     </div>
     <button type="button" id="instBtn" class="inst-btn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg>Installer l'application Carthage</button>
@@ -994,7 +998,7 @@ const P = [
  {id:"fc26",n:"EA Sports FC 26",pl:"EA App",c:"games",game:true,sys:"PC",img:IMG_FC26,nobadge:true,col:["#1f8a4c","#0e3b25"],m:"FC",plans:{"Standard":{1:15}},about:"EA Sports FC 26 pour PC : les clubs, les joueurs et les compétitions officielles, avec Ultimate Team et le mode Carrière.",compat:"PC (EA App)",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"chatgpt",n:"ChatGPT",pl:"OpenAI",c:"ai",img:IMG_CHATGPT,nobadge:true,col:["#10a37f","#06302a"],m:"GPT",plans:{"ChatGPT Plus — Personnel":{1:70},"ChatGPT Plus — Partagé":{1:30},"ChatGPT Go — Personnel":{1:40},"ChatGPT Go — Partagé":{1:25}},old:{"ChatGPT Plus — Personnel":{1:80}},about:"ChatGPT Plus : le modèle GPT le plus avancé, la génération d'images, le mode vocal et l'analyse de fichiers. ChatGPT Go : l'essentiel de ChatGPT avec des limites plus élevées qu'en gratuit, à petit prix. Personnel : un compte rien que pour vous. Partagé : un compte utilisé à plusieurs, moins cher.",compat:"Web, Android, iPhone, Windows, Mac",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"claude",n:"Claude Pro",pl:"Anthropic",c:"ai",img:IMG_CLAUDE,fit:"#ffc9a3",col:["#d97757","#3a1a10"],m:"C",plans:{"Claude Pro — Personnel":{1:85},"Claude Pro — Partagé":{1:40}},about:"Claude Pro vous donne plus d'utilisation, l'accès aux modèles les plus récents et aux projets. Idéal pour rédiger, coder et analyser de longs documents. Personnel : un compte rien que pour vous. Partagé : un compte utilisé à plusieurs, moins cher.",compat:"Web, Android, iPhone, Windows, Mac",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
- {id:"gemini",n:"Gemini",pl:"Google",c:"ai",img:IMG_GEMINI,fit:"#ffffff",col:["#4c7cf3","#1a1450"],m:"G",plans:{"Gemini Pro":{1:30},"Gemini Plus":{12:30}},about:"Le Gemini avancé de Google, intégré à Gmail, Docs et Drive, avec stockage supplémentaire.",compat:"Web, Android, iPhone",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
+ {id:"gemini",n:"Gemini",pl:"Google",c:"ai",img:IMG_GEMINI,fit:"#ffffff",col:["#4c7cf3","#1a1450"],m:"G",plans:{"Gemini Pro":{12:70},"Gemini Plus":{12:30}},about:"Le Gemini avancé de Google, intégré à Gmail, Docs et Drive, avec stockage supplémentaire.",compat:"Web, Android, iPhone",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"grok",n:"Grok",pl:"xAI",c:"ai",img:IMG_GROK,fit:"#1a1a1a",col:["#5b5b66","#0b0b0f"],m:"X",plans:{"Grok — Personnel":{1:45},"Grok — Partagé":{1:25}},about:"Accès étendu à Grok, l'assistant IA de xAI, avec des limites plus élevées.",compat:"Web, Android, iPhone",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"notebooklm",n:"NotebookLM",pl:"Google",c:"ai",notn:true,sub:"15 DT pendant 1 mois, puis 30 DT/mois",img:IMG_NOTEBOOK,nobadge:true,col:["#8a5cf6","#20103e"],m:"NB",plans:{"Google AI Plus":{1:15}},old:{"Google AI Plus":{1:30}},about:"Google AI Plus : Gemini et NotebookLM avec des limites plus élevées, et 400 Go d'espace de stockage. 15 DT pendant 1 mois, puis 30 DT/mois. Importez vos cours et PDF, posez des questions et générez des résumés audio de vos documents.",compat:"Web, Android, iPhone",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"perplexity",n:"Perplexity AI — Personnel",pl:"Perplexity",c:"ai",img:IMG_PERPLEXITY,nobadge:true,col:["#20808d","#13163a"],m:"P",plans:{"Perplexity AI — Personnel":{1:45}},about:"Moteur de recherche IA avec sources citées, accès aux meilleurs modèles et recherche approfondie.",compat:"Web, Android, iPhone, Windows, Mac",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
@@ -1634,12 +1638,12 @@ addEventListener('resize',fitLogo);fitLogo();if(document.fonts&&document.fonts.r
 const r=window.renderProduct;if(typeof r==="function"){window.renderProduct=renderProduct=function(){const x=r.apply(this,arguments);requestAnimationFrame(fix);return x}}
 addEventListener("resize",fix);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);})();
 </script><script>
-const IMG_HCAP="img-hcap.webp";
+const IMG_HCAP="img-hcap.webp";const IMG_GC="img-gc.webp";
 
-(function(){const H=document.getElementById('hero');if(!H)return;const S=[...H.querySelectorAll('.hs')],D=[...H.querySelectorAll('.hdots i')];let n=0,t;H.style.aspectRatio=S[0].dataset.ar||'';
+(function(){const H=document.getElementById('hero');if(!H)return;const S=[...H.querySelectorAll('.hs')],D=[...H.querySelectorAll('.hdots i')];let n=0,t;H.style.aspectRatio=S[0].dataset.ar||'';H.classList.toggle('gcon',S[0].dataset.id==='gc');
 S.forEach(x=>x.querySelectorAll('img').forEach(im=>{try{im.src=window[im.dataset.img]||eval(im.dataset.img)}catch(e){}}));
-const go=i=>{n=(i+S.length)%S.length;H.style.aspectRatio=S[n].dataset.ar||'';S.forEach((x,j)=>x.classList.toggle('on',j===n));D.forEach((x,j)=>x.classList.toggle('on',j===n))};
-const run=()=>{clearTimeout(t);t=setTimeout(()=>{go(n+1);run()},S[n].dataset.id==="capcut"?7000:5000)};
+const go=i=>{n=(i+S.length)%S.length;H.style.aspectRatio=S[n].dataset.ar||'';S.forEach((x,j)=>x.classList.toggle('on',j===n));H.classList.toggle('gcon',S[n].dataset.id==='gc');D.forEach((x,j)=>x.classList.toggle('on',j===n))};
+const run=()=>{clearTimeout(t);t=setTimeout(()=>{go(n+1);run()},(S[n].dataset.id==="capcut"||S[n].dataset.id==="gc")?7000:5000)};
 D.forEach((d,j)=>d.addEventListener('click',e=>{e.stopPropagation();go(j);run()}));
 S.forEach(x=>x.addEventListener('click',()=>{if(!x.classList.contains('on'))return;const p=byId[x.dataset.id];if(p){const pl=Object.keys(p.plans)[0];openProduct(p.id,pl,+Object.keys(p.plans[pl])[0])}}));
 let sx=null;H.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});H.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(n+(dx<0?1:-1));run()}sx=null});
