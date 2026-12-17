@@ -1675,9 +1675,11 @@ window.__ctnTrack=async function(F,db){try{
  var qs=new URLSearchParams(location.search),rh="";try{rh=document.referrer?new URL(document.referrer).hostname.replace(/^www\.|^m\.|^l\./,""):""}catch(e){}
  var src=(qs.get("utm_source")||"").toLowerCase()||(/facebook|fb\./.test(rh)||/FBAN|FBAV/.test(ua)?"facebook":/instagram/.test(rh)||/Instagram/.test(ua)?"instagram":/tiktok/.test(rh)?"tiktok":/whatsapp|wa\.me/.test(rh)?"whatsapp":/google\./.test(rh)?"google":rh&&rh!==location.hostname?rh:"direct");
  var app=(matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
- await F.setDoc(ref,{vid:vid,uid:uid,n:n,t0:T0,last:Date.now(),dur:0,sd:0,os:os,br:br,dev:dev.slice(0,40),mob:mob,sw:screen.width,sh:screen.height,lang:(navigator.language||"").slice(0,10),src:src.slice(0,40),app:!!app,ev:[],prod:[],cart:false,order:"",cc:"",country:"",city:"",rc:0,kb:0});
+ await F.setDoc(ref,{vid:vid,uid:uid,n:n,t0:T0,last:Date.now(),dur:0,sd:0,os:os,br:br,dev:dev.slice(0,40),mob:mob,sw:screen.width,sh:screen.height,lang:(navigator.language||"").slice(0,10),src:src.slice(0,40),app:!!app,land:"الصفحة الرئيسية",ev:[],prod:[],cart:false,order:"",cc:"",country:"",city:"",rc:0,kb:0});
  var upd=function(o){return F.updateDoc(ref,o).catch(function(){})};
- fetch("https://get.geojs.io/v1/ip/geo.json").then(function(r){return r.json()}).then(function(g){upd({cc:(g.country_code||"").slice(0,3),country:(g.country||"").slice(0,40),city:(g.city||g.region||"").slice(0,40)})}).catch(function(){});
+ var NU="https://carthage-push.yahyachaabouni.workers.dev",ntf=0,notif=function(g){if(ntf||NU.indexOf("__")>=0)return;ntf=1;try{g=g||{};fetch(NU+"/visit",{method:"POST",keepalive:true,body:JSON.stringify({vid:vid,city:(g.city||g.region||"").slice(0,40),country:(g.country||"").slice(0,40),cc:(g.country_code||"").slice(0,3),dev:dev.slice(0,40),src:src.slice(0,30),land:"الصفحة الرئيسية",ts:T0})}).catch(function(){})}catch(e){}};
+ setTimeout(function(){notif({})},5000);
+ fetch("https://get.geojs.io/v1/ip/geo.json").then(function(r){return r.json()}).then(function(g){upd({cc:(g.country_code||"").slice(0,3),country:(g.country||"").slice(0,40),city:(g.city||g.region||"").slice(0,40)});notif(g)}).catch(function(){notif({})});
  if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(["model"]).then(function(h){if(h.model)upd({dev:h.model.slice(0,40)})}).catch(function(){});
  var prods={},busy=false;
  window.__ctnFlush=function(){if(busy||!Q.length)return;busy=true;var b=Q.splice(0,Q.length),o={ev:F.arrayUnion.apply(null,b)},pp=[];

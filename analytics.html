@@ -40,7 +40,7 @@ h4{margin:12px 16px 4px;font-size:16px}
 .p{flex:0 0 38px;height:38px;border-radius:50%;background:#1a73e8;color:#fff;border:0;font-size:15px}
 .p:disabled{background:#c4c7cc}
 .t{font-size:10.5px;padding:1px 7px;border-radius:9px;margin-inline-start:4px;font-weight:700;display:inline-block}
-.ok{background:#e6f4ea;color:#188038}.cartt{background:#fce8e6;color:#d93025}.ret{background:#fef7e0;color:#b06000}.appt{background:#e8f0fe;color:#1a73e8}
+.ok{background:#e6f4ea;color:#188038}.cartt{background:#fce8e6;color:#d93025}.ret{background:#fef7e0;color:#b06000}.appt{background:#e8f0fe;color:#1a73e8}.land{background:#eef3fd;color:#3b5fc0;font-weight:600}
 .empty{text-align:center;color:#80868b;padding:26px 10px;font-size:14px}
 .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eceef1;font-size:13.5px}.row:first-of-type{border-top:0}
 .row .x{flex:1;min-width:0}.row .x small{display:block;color:#5f6368;font-size:11.5px}
@@ -138,7 +138,7 @@ function series(p,list){const n=now(),d=new Date();let vals=[],lab=[],every=1;
  return{vals,lab,every}}
 function periodTabs(key,inclToday=true){const o=[["today","اليوم"],["7d","7 أيام"],["month","الشهر"],["12m","12 شهر"]];return `<div class="tabs">${o.map(([k,l])=>`<button data-per="${key}:${k}" class="${per[key]===k?"on":""}">${l}</button>`).join("")}</div>`}
 /* ---------- rows ---------- */
-function vrow(v){const tags=(ordered(v)?'<span class="t ok">طلب ✅</span>':v.cart?'<span class="t cartt">سلة 🛒</span>':"")+(v.n>1?'<span class="t ret">عائد 🔁</span>':"")+(v.app?'<span class="t appt">📲</span>':"");
+function vrow(v){const tags=(ordered(v)?'<span class="t ok">طلب ✅</span>':v.cart?'<span class="t cartt">سلة 🛒</span>':"")+(v.n>1?'<span class="t ret">عائد 🔁</span>':"")+(v.app?'<span class="t appt">📲</span>':"")+'<span class="t land">دخل: '+esc(v.land||"الرئيسية")+'</span>';
  const what=(v.prod||[]).slice(0,2).map(pname).join(" → ")||"الصفحة الرئيسية";
  return `<div class="v ${isLive(v)?"now":""}" data-prof="${esc(v.uid)}"><div class="f">${flag(v.cc)}</div><div class="i"><b>${esc(v.city||v.country||"—")} · ${esc(devN(v.dev))}${tags}</b><span>${isLive(v)?"🟢 الآن":hm(v.t0)} · ${fmtD(v.dur)} د · ${esc(srcN(v.src))} · ${esc(what)}</span></div><button class="p" data-play="${esc(v.vid)}" ${v.rc?"":"disabled"}>▶</button></div>`}
 function grouped(list){let h="",last="";for(const v of list){const l=dlabel(v.t0);if(l!==last){h+=`<div class="dl">${l}</div>`;last=l}h+=vrow(v)}return h||'<div class="empty">لا يوجد زوار بعد</div>'}
@@ -223,9 +223,26 @@ function renderMore(){const el=$("#pg-more"),A=YEAR||V,kb=A.reduce((a,v)=>a+(v.k
  <div class="box"><h5>💾 مساحة التسجيلات <span>Firebase مجاني · 1 GB</span></h5><div class="bar" style="height:12px"><i style="width:${Math.max(1,pc)}%"></i></div>
  <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px"><span>${mb<1?Math.round(kb)+" KB":mb.toFixed(1)+" MB"} مستعمل</span><span class="mu">من 1 GB</span></div><div class="note">${A.filter(v=>v.rc).length} تسجيل${YEAR?"":" (آخر شهر — افتح «12 شهر» لحساب الكل)"}</div>
  <div class="note">🗑️ لحذف تسجيل: افتحه ▶ ثم اضغط «حذف هذه الزيارة».</div></div>
+ <div class="box"><h5>🔔 إشعارات الزوار <span id="pst">…</span></h5><div class="note" id="pnote">يصلك إشعار على هذا الهاتف عند دخول كل زائر، حتى لو كان التطبيق مغلقًا.</div>
+ <button class="btn bb" id="pon">🔔 تفعيل الإشعارات على هذا الهاتف</button><button class="btn bg" id="ptest">📨 إرسال إشعار تجريبي</button></div>
  <div class="box"><h5>👑 Mode propriétaire</h5><div class="note">زياراتك لا تُحتسب ما دمت فتحت <b dir="ltr">carthage-tn.github.io/?owner=1</b> على هاتفك.</div></div>
  ${DEMO?"":`<button class="btn bgr" id="lout">تسجيل الخروج</button>`}`;
- $("#exp").onclick=exportCSV;const lo=$("#lout");if(lo)lo.onclick=()=>FB.A.signOut(auth)}
+ $("#exp").onclick=exportCSV;const lo=$("#lout");if(lo)lo.onclick=()=>FB.A.signOut(auth);pushUI()}
+/* ---------- push notifications ---------- */
+const PUSH_URL="https://carthage-push.yahyachaabouni.workers.dev",VAPID_PUB="BE1fjbzV9lmh95rPTAHY8iFkD2490il5RS2QDdsKt3dvf6pqT7mzBPMumjoLDwIVOlY5APbCexTzujrA8Sfz5OI";
+const pu8=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function pushState(){if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))return"unsupported";if(Notification.permission==="denied")return"denied";try{const r=await navigator.serviceWorker.getRegistration();const sb=r&&await r.pushManager.getSubscription();return sb&&Notification.permission==="granted"?"on":"off"}catch(e){return"off"}}
+async function pushUI(){const st=$("#pst"),pon=$("#pon"),pt=$("#ptest"),nt=$("#pnote");if(!st)return;
+ if(DEMO||PUSH_URL.includes("__")){st.textContent="قيد الإعداد";pon.disabled=pt.disabled=true;return}
+ const s=await pushState();const T={on:"✅ مفعّلة",off:"غير مفعّلة",denied:"⛔ محظورة",unsupported:"غير مدعومة"};st.textContent=T[s]||"";
+ if(s==="denied")nt.textContent="الإشعارات محظورة لهذا التطبيق: فعّلها من إعدادات الهاتف ← التطبيقات ← Carthage Analytics ← الإشعارات.";
+ if(s==="unsupported"){nt.textContent="هذا المتصفح لا يدعم الإشعارات.";pon.disabled=pt.disabled=true}
+ pon.textContent=s==="on"?"🔄 إعادة تفعيل":"🔔 تفعيل الإشعارات على هذا الهاتف";
+ pon.onclick=async()=>{try{pon.disabled=true;await pushOn();pushUI()}catch(e){toast("تعذّر التفعيل: "+(e&&e.message||e));pon.disabled=false}};
+ pt.onclick=async()=>{try{pt.disabled=true;const tk=await auth.currentUser.getIdToken();const r=await fetch(PUSH_URL+"/test",{method:"POST",headers:{Authorization:"Bearer "+tk}});const j=await r.json().catch(()=>({}));toast(r.ok?(j.sent?"📨 أُرسل — انتظر الإشعار":"لا يوجد هاتف مفعّل بعد"):"تعذّر الإرسال ("+r.status+")")}catch(e){toast("تعذّر الإرسال")}pt.disabled=false}}
+async function pushOn(){const perm=await Notification.requestPermission();if(perm!=="granted"){toast("لم يتم السماح بالإشعارات");return}
+ const reg=await navigator.serviceWorker.register("sw.js");await navigator.serviceWorker.ready;let sb=await reg.pushManager.getSubscription();if(!sb)sb=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pu8(VAPID_PUB)});
+ const tk=await auth.currentUser.getIdToken();const r=await fetch(PUSH_URL+"/sub",{method:"POST",headers:{Authorization:"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({sub:sb.toJSON()})});toast(r.ok?"✅ تم تفعيل الإشعارات":"تعذّر التفعيل ("+r.status+")")}
 function exportCSV(){const L=inP(per.all),H=["date","heure","ville","pays","appareil","systeme","navigateur","source","duree_s","scroll_%","produits","panier","commande","visite_n"];
  const r=L.map(v=>{const d=new Date(v.t0);return[d.toLocaleDateString("fr-TN"),hm(v.t0),v.city,v.country,v.dev,v.os,v.br,v.src,v.dur,v.sd,(v.prod||[]).map(pname).join(" / "),v.cart?"oui":"non",v.order||"",v.n]});
  const csv="﻿"+[H,...r].map(a=>a.map(x=>`"${String(x==null?"":x).replace(/"/g,'""')}"`).join(";")).join("\n");
