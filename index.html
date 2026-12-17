@@ -1689,9 +1689,12 @@ window.__ctnTrack=async function(F,db){try{
  async function pack(s){try{if(window.CompressionStream){var cs=new Blob([s]).stream().pipeThrough(new CompressionStream("gzip"));var ab=await new Response(cs).arrayBuffer(),u=new Uint8Array(ab),bin="";for(var i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return "g:"+btoa(bin)}}catch(e){}return "j:"+s}
  async function save(){if(!buf.length)return;var evs=buf.splice(0,buf.length),d=await pack(JSON.stringify(evs));if(d.length>950000){/*too big: split*/var h=Math.ceil(evs.length/2);buf.unshift.apply(buf,evs.slice(h));evs=evs.slice(0,h);d=await pack(JSON.stringify(evs))}
   var i=ci++;kb+=Math.round(d.length/1024);await F.setDoc(F.doc(db,"visits",vid,"rec",String(i).padStart(4,"0")),{i:i,d:d}).catch(function(){});}
- var tick=async function(){await save();upd({last:Date.now(),dur:Math.round((Date.now()-T0)/1000),sd:SD,rc:ci,kb:kb});__ctnFlush()};
+ var LI=Date.now(),LT=Date.now(),ACT=0;
+ ["pointerdown","touchstart","touchmove","scroll","wheel","mousemove","keydown","click"].forEach(function(x){addEventListener(x,function(){LI=Date.now()},{passive:true,capture:true})});
+ var tick=async function(force){await save();var now=Date.now(),dt=now-LT;LT=now;var on=(force===true||document.visibilityState==="visible")&&(now-LI)<120000;if(on)ACT+=Math.min(dt,20000)/1000;
+  upd(on?{last:now,dur:Math.round(ACT),sd:SD,rc:ci,kb:kb}:{sd:SD,rc:ci,kb:kb});__ctnFlush()};
  var iv=setInterval(function(){if(document.visibilityState==="visible")tick()},15000);
- document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")tick()});
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")tick(true);else LT=Date.now()});
  setTimeout(function(){clearInterval(iv);if(stop)stop();tick()},30*60*1000);
  var rec=null,ld=function(u){return new Promise(function(ok,no){var t=document.createElement("script");t.src=u;t.onload=ok;t.onerror=no;document.head.appendChild(t)})};
  var mods=["rrweb-record.js","https://cdn.jsdelivr.net/npm/@rrweb/record@2.0.0-alpha.18/dist/record.umd.min.cjs"];
