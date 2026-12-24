@@ -910,7 +910,7 @@ header{background:rgba(20,27,45,.58)!important;-webkit-backdrop-filter:blur(18px
       <div class="sec-head"><h3>Comment commander ?</h3></div>
       <ol class="steps">
         <li><b>Choisissez</b>l'abonnement et la durée, puis contactez-nous sur WhatsApp.</li>
-        <li><b>Payez</b>par D17, Binance, Ooredoo, virement ou La Poste.</li>
+        <li><b>Payez</b>par D17, Binance, Ooredoo, iZi Zitouna ou La Poste.</li>
         <li><b>Recevez votre accès</b>par e-mail ou sur WhatsApp, après confirmation du paiement.</li>
       </ol>
     </section>
@@ -937,7 +937,7 @@ header{background:rgba(20,27,45,.58)!important;-webkit-backdrop-filter:blur(18px
   <div class="wrap foot">
     <div>
       <div class="logo"><span class="crown">👑</span><span class="lt">Carthage</span></div>
-      <p>Abonnements IA, design et streaming pour la Tunisie. Paiement par D17, Binance, Ooredoo, virement ou La Poste. Support WhatsApp.</p>
+      <p>Abonnements IA, design et streaming pour la Tunisie. Paiement par D17, Binance, Ooredoo, iZi Zitouna ou La Poste. Support WhatsApp.</p>
       <div class="social"><span>Facebook</span><span>Instagram</span><span>TikTok</span></div>
     </div>
     <div><h4>Pages</h4><ul><li><a href="#">Qui sommes-nous</a></li><li><a href="#">Blog</a></li><li><a href="#">Programme partenaires</a></li></ul></div>
@@ -998,7 +998,7 @@ const P = [
  {id:"fc26",n:"EA Sports FC 26",pl:"EA App",c:"games",game:true,sys:"PC",img:IMG_FC26,nobadge:true,col:["#1f8a4c","#0e3b25"],m:"FC",plans:{"Standard":{1:15}},about:"EA Sports FC 26 pour PC : les clubs, les joueurs et les compétitions officielles, avec Ultimate Team et le mode Carrière.",compat:"PC (EA App)",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"chatgpt",n:"ChatGPT",pl:"OpenAI",c:"ai",img:IMG_CHATGPT,nobadge:true,col:["#10a37f","#06302a"],m:"GPT",plans:{"ChatGPT Plus — Personnel":{1:70},"ChatGPT Plus — Partagé":{1:30},"ChatGPT Go — Personnel":{1:40},"ChatGPT Go — Partagé":{1:25}},old:{"ChatGPT Plus — Personnel":{1:80}},about:"ChatGPT Plus : le modèle GPT le plus avancé, la génération d'images, le mode vocal et l'analyse de fichiers. ChatGPT Go : l'essentiel de ChatGPT avec des limites plus élevées qu'en gratuit, à petit prix. Personnel : un compte rien que pour vous. Partagé : un compte utilisé à plusieurs, moins cher.",compat:"Web, Android, iPhone, Windows, Mac",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"claude",n:"Claude Pro",pl:"Anthropic",c:"ai",img:IMG_CLAUDE,fit:"#ffc9a3",col:["#d97757","#3a1a10"],m:"C",plans:{"Claude Pro — Personnel":{1:85},"Claude Pro — Partagé":{1:40}},about:"Claude Pro vous donne plus d'utilisation, l'accès aux modèles les plus récents et aux projets. Idéal pour rédiger, coder et analyser de longs documents. Personnel : un compte rien que pour vous. Partagé : un compte utilisé à plusieurs, moins cher.",compat:"Web, Android, iPhone, Windows, Mac",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
- {id:"gemini",n:"Gemini",pl:"Google",c:"ai",img:IMG_GEMINI,fit:"#ffffff",col:["#4c7cf3","#1a1450"],m:"G",plans:{"Gemini Pro":{1:45},"Gemini Plus":{12:30}},about:"Le Gemini avancé de Google, intégré à Gmail, Docs et Drive, avec stockage supplémentaire.",compat:"Web, Android, iPhone",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
+ {id:"gemini",n:"Gemini",showplan:true,pl:"Google",c:"ai",img:IMG_GEMINI,fit:"#ffffff",col:["#4c7cf3","#1a1450"],m:"G",plans:{"Gemini Pro — Partagé":{1:23}},about:"Le Gemini avancé de Google, intégré à Gmail, Docs et Drive, avec stockage supplémentaire.",compat:"Web, Android, iPhone",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"grok",n:"Grok",pl:"xAI",c:"ai",img:IMG_GROK,fit:"#1a1a1a",col:["#5b5b66","#0b0b0f"],m:"X",plans:{"Grok — Personnel":{1:45},"Grok — Partagé":{1:25}},about:"Accès étendu à Grok, l'assistant IA de xAI, avec des limites plus élevées.",compat:"Web, Android, iPhone",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"notebooklm",n:"NotebookLM",pl:"Google",c:"ai",notn:true,sub:"15 DT pendant 1 mois, puis 30 DT/mois",img:IMG_NOTEBOOK,nobadge:true,col:["#8a5cf6","#20103e"],m:"NB",plans:{"Google AI Plus":{1:15}},old:{"Google AI Plus":{1:30}},about:"Google AI Plus : Gemini et NotebookLM avec des limites plus élevées, et 400 Go d'espace de stockage. 15 DT pendant 1 mois, puis 30 DT/mois. Importez vos cours et PDF, posez des questions et générez des résumés audio de vos documents.",compat:"Web, Android, iPhone",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
  {id:"perplexity",n:"Perplexity AI — Personnel",pl:"Perplexity",c:"ai",img:IMG_PERPLEXITY,nobadge:true,col:["#20808d","#13163a"],m:"P",plans:{"Perplexity AI — Personnel":{1:45}},about:"Moteur de recherche IA avec sources citées, accès aux meilleurs modèles et recherche approfondie.",compat:"Web, Android, iPhone, Windows, Mac",delivery:"Identifiants envoyés par e-mail ou WhatsApp"},
@@ -1014,9 +1014,9 @@ const P = [
 const CATS=[{k:"all",t:"Accueil"},{k:"ai",t:"Intelligence artificielle"},{k:"design",t:"Design & vidéo"},{k:"stream",t:"Streaming"},{k:"games",t:"Jeux"},{k:"topup",t:"Top Up"}];
 const SECTIONS=[
  {plats:true},
- {t:"Abonnements les plus demandés",svc:true,swap:true,ids:["netflix","chatgpt|ChatGPT Plus — Partagé","claude|Claude Pro — Personnel","shahid|VIP|1","gta6|Standard|2","gemini|Gemini Pro|1"],k:"subs"},
+ {t:"Abonnements les plus demandés",svc:true,swap:true,ids:["netflix","chatgpt|ChatGPT Plus — Partagé","claude|Claude Pro — Personnel","shahid|VIP|1","gta6|Standard|2","gemini|Gemini Pro — Partagé|1"],k:"subs"},
  {t:"Streaming",ids:["netflix","shahid","prime","disney"],k:"stream",prod:true,rail:true},
- {t:"Intelligence artificielle",ids:["chatgpt|ChatGPT Plus — Partagé","claude|Claude Pro — Personnel","grok","gemini|Gemini Pro|1","perplexity","cursor","notebooklm"],k:"ai",prod:true,rail:true},
+ {t:"Intelligence artificielle",ids:["chatgpt|ChatGPT Plus — Partagé","claude|Claude Pro — Personnel","grok","gemini|Gemini Pro — Partagé|1","perplexity","cursor","notebooklm"],k:"ai",prod:true,rail:true},
  {t:"Jeux",ids:["gta6","fc27","gta5","rdr2","fc26"],k:"games",one:true,rail:true},
  {t:"Top Up",ids:["freefire","efootball"],k:"topup",rail:true},
  {t:"Design & vidéo",ids:["canva","capcut","invideo"],k:"design",rail:true}
@@ -1069,7 +1069,7 @@ function variants(p){
   const plans=Object.keys(p.plans),out=[];
   plans.forEach(pl=>{const ds=Object.keys(p.plans[pl]);ds.forEach(d=>{
     const t=p.topup?pl:DL(p,d);
-    const m=p.topup?p.n:p.game?(plans.length>1?p.n+" "+pl:p.n):(plans.length>1?pl:p.n);
+    const m=p.topup?p.n:p.game?(plans.length>1?p.n+" "+pl:p.n):(plans.length>1||p.showplan?pl:p.n);
     const price=p.plans[pl][d],old=oldOf(p,pl,d);out.push({p,pl,d:+d,t,m,price,old,pct:pctOf(price,old)});
   })});
   return out;
@@ -1149,7 +1149,7 @@ const LST={title:"",items:[],crumb:null,sort:"p",view:"grid",f:null};
 const fEmpty=()=>({min:null,max:null,brands:[],durs:[],sys:[]});
 const gkey=(p,d)=>{if(p.topup)return "mob";const n=(p.sysd&&d!=null&&p.sysd[d])||p.sys||"";return /play/i.test(n)?"ps":/xbox/i.test(n)?"xb":"pc"};
 const VSPEC=spec=>{const seen=new Set(),out=[];spec.forEach(k=>{const [id,pl,d]=k.split("|");const p=byId[id];if(!p)return;variants(p).filter(v=>(!pl||v.pl===pl)&&(!d||v.d==d)).forEach(v=>{const key=p.id+"|"+v.pl+"|"+v.d;if(!seen.has(key)){seen.add(key);out.push(v)}})});return out};
-const SUBS_SPEC=["netflix","chatgpt|ChatGPT Plus — Partagé","chatgpt","claude|Claude Pro — Personnel","claude","shahid|VIP|1","shahid","gta6|Standard|2","gta6","gemini|Gemini Pro|1","gemini","grok","notebooklm","perplexity","cursor","canva","capcut","invideo","prime","gta5","rdr2","fc27","fc26"];
+const SUBS_SPEC=["netflix","chatgpt|ChatGPT Plus — Partagé","chatgpt","claude|Claude Pro — Personnel","claude","shahid|VIP|1","shahid","gta6|Standard|2","gta6","gemini|Gemini Pro — Partagé|1","gemini","grok","notebooklm","perplexity","cursor","canva","capcut","invideo","prime","gta5","rdr2","fc27","fc26"];
 const LVARS=()=>LST.spec?VSPEC(LST.spec):LST.items.flatMap(variants).filter(v=>!LST.vf||LST.vf(v));
 const GNAME={pc:"PC",ps:"PlayStation",xb:"Xbox",mob:"Mobile"};
 function showList(title,items,crumb){
@@ -1285,7 +1285,7 @@ function renderProduct(){
     </div>
     <div class="about">
       <div><h2>À propos</h2>${p.ar?`<div class="ar-about" dir="rtl" lang="ar">${p.ar.map(l=>`<p>${esc(l)}</p>`).join("")}</div>`:`<p>${esc(p.about)}</p>`}</div>
-      <dl class="specs"><div><dt>Compatible avec</dt><dd>${esc(p.compat)}</dd></div><div><dt>Méthode de livraison</dt><dd>${esc(p.delivery)}</dd></div><div><dt>Paiement</dt><dd>D17, Binance, Ooredoo (+20 %), virement bancaire, La Poste</dd></div></dl>
+      <dl class="specs"><div><dt>Compatible avec</dt><dd>${esc(p.compat)}</dd></div><div><dt>Méthode de livraison</dt><dd>${esc(p.delivery)}</dd></div><div><dt>Paiement</dt><dd>D17, Binance, Ooredoo (+20 %), iZi Zitouna, La Poste</dd></div></dl>
     </div>${reviewsHTML(p)}</div>`;
 }
 document.addEventListener("input",e=>{
@@ -1323,18 +1323,18 @@ function addToCart(id,plan,dur){
 }
 const lineName=l=>`${byId[l.id].n} · ${l.plan} · ${DL(byId[l.id],l.dur)}`;
 const cartTotal=()=>cart.reduce((a,l)=>a+l.q*l.price,0);
-const PAY_LOGO={"poste": "img-x-3779e2b8.png", "d17": "img-x-48aed348.png", "binance": "img-x-21ce8282.png", "ooredoo": "img-x-9b9b520c.png", "bank": "img-x-277bde7e.png"};
+const PAY_LOGO={"poste": "img-x-3779e2b8.png", "d17": "img-x-48aed348.png", "binance": "img-x-21ce8282.png", "ooredoo": "img-x-9b9b520c.png", "bank": "img-x-izi.png"};
 const PAYS=[
  {k:"d17",t:"D17",w:true},
  {k:"binance",t:"Binance"},
  {k:"ooredoo",t:"Ooredoo",ex:"+20%",fee:.2},
- {k:"bank",t:"Virement"},
+ {k:"bank",t:"iZi Zitouna"},
  {k:"poste",t:"La Poste"},
  {k:"wa",t:"Je déciderai sur WhatsApp",wide:true}
 ];
 let who={name:"",email:"",tel:"",gid:"",pay:"wa",ref:"",tried:false};
 // À compléter : numéros et comptes de paiement de la boutique
-const PAY_ACC={d17:"XX XXX XXX",binance:"XXXXXXXXX",ooredoo:"XX XXX XXX",bank:"RIB XX XXX XXXXXXXXXXXXX XX",poste:"XX XXX XXX"};
+const PAY_ACC={d17:"XX XXX XXX",binance:"XXXXXXXXX",ooredoo:"XX XXX XXX",bank:"XX XXX XXX",poste:"XX XXX XXX"};
 function methodBox(){return "";
   const po=payObj(),tot=fmt(grandTotal());
   const shield='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>';
@@ -1342,7 +1342,7 @@ function methodBox(){return "";
     d17:{n:"Carte E-dinar avec D17",t:`Merci d'effectuer un transfert de <em>${tot}</em> vers le <strong>${PAY_ACC.d17}</strong> et de renseigner le numéro d'autorisation obtenu ci-dessous.`,f:"Numéro d'autorisation D17"},
     binance:{n:"Binance Pay",t:`Merci d'envoyer l'équivalent de <em>${tot}</em> vers le Binance Pay ID <strong>${PAY_ACC.binance}</strong> et de renseigner l'identifiant de la transaction ci-dessous.`,f:"ID de transaction Binance"},
     ooredoo:{n:"Ooredoo",t:`Merci d'effectuer un transfert de <em>${tot}</em> (frais +20 % inclus) vers le <strong>${PAY_ACC.ooredoo}</strong> et de renseigner la référence ci-dessous.`,f:"Référence du transfert Ooredoo"},
-    bank:{n:"Virement bancaire",t:`Merci d'effectuer un virement de <em>${tot}</em> sur le <strong>${PAY_ACC.bank}</strong> et de renseigner la référence du virement ci-dessous.`,f:"Référence du virement"},
+    bank:{n:"iZi Zitouna",t:`Merci d'effectuer un transfert de <em>${tot}</em> via iZi Zitouna vers le <strong>${PAY_ACC.bank}</strong> et de renseigner la référence de l'opération ci-dessous.`,f:"Référence iZi Zitouna"},
     poste:{n:"La Poste",t:`Merci d'effectuer un versement de <em>${tot}</em> vers le <strong>${PAY_ACC.poste}</strong> et de renseigner la référence du reçu ci-dessous.`,f:"Référence du reçu La Poste"}
   }[po.k];
   const head=`<div class="mb-h"><h4>Méthode</h4><span class="mb-s">${shield}<span><b>Paiement sécurisé</b>Connexion SSL</span></span></div>`;
@@ -1350,7 +1350,7 @@ function methodBox(){return "";
   const HOW={d17:"Ouvrez l'application D17, choisissez « Transfert », saisissez le numéro et le montant, puis copiez le numéro d'autorisation reçu.",
     binance:"Ouvrez Binance, allez dans « Pay », saisissez notre Pay ID et le montant, puis copiez l'ID de la transaction.",
     ooredoo:"Faites le transfert de solde Ooredoo vers notre numéro, puis copiez la référence du SMS de confirmation.",
-    bank:"Faites le virement depuis votre banque ou votre application, puis copiez la référence du virement.",
+    bank:"Ouvrez l'application iZi de Zitouna, effectuez le transfert vers notre compte, puis copiez la référence de l'opération.",
     poste:"Faites le versement dans un bureau de poste ou sur l'application, puis copiez la référence du reçu."};
   if(!T) return `<div class="mbox">${head}<div class="mb-m"><span class="mb-rd"></span><b>Je déciderai sur WhatsApp</b></div><p class="mb-t">Nous vous proposerons les moyens de paiement disponibles dans la discussion.</p><div class="mb-l"></div>${rows}</div>`;
   const ok=who.ref.trim().length>0;
@@ -1424,7 +1424,7 @@ function newRef(){
 }
 const EN_DUR=d=>d+(d==1?" month":" months");
 const EN_PLAN=t=>t.replace("Personnel","Personal").replace("Partagé","Shared").replace("1 profil","1 profile");
-const EN_PAY={d17:"D17",binance:"Binance",ooredoo:"Ooredoo",bank:"Bank transfer",poste:"La Poste",wa:"I'll decide on WhatsApp"};
+const EN_PAY={d17:"D17",binance:"Binance",ooredoo:"Ooredoo",bank:"iZi Zitouna",poste:"La Poste",wa:"I'll decide on WhatsApp"};
 const dtn=n=>dt(n).replace(" DT"," TND");
 function waMsg(){
   if(!orderRef) orderRef=newRef();
